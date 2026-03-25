@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus - Assinatura Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#f4f7fa] text-[#343434] font-sans h-screen">
+
+  <main id="page-login" class="page-content active h-full flex items-center justify-center p-6">
+    <div class="bg-white rounded-2xl shadow-2xl flex w-full max-w-6xl overflow-hidden aspect-[16/10]">
+      <div class="w-full lg:w-1/2 p-16 flex flex-col justify-center">
+        <h1 class="text-4xl font-black mb-12 uppercase tracking-tighter">Bem-vindo</h1>
+
+        <form class="space-y-6" id="login-form">
+          <div>
+            <label class="block text-xs font-bold text-gray-400 uppercase mb-2">E-mail Corporativo</label>
+            <input type="email" id="email" required class="w-full border-b border-gray-200 py-3 text-sm focus:border-nexus-purple outline-none bg-transparent font-medium">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Senha</label>
+            <input type="password" id="password" required class="w-full border-b border-gray-200 py-3 text-sm focus:border-nexus-purple outline-none bg-transparent font-medium">
+          </div>
+
+          <button type="submit" class="w-full bg-nexus-dark text-white py-4 rounded-xl text-sm font-black uppercase tracking-widest shadow-lg hover:bg-black transition-all">
+            Entrar
+          </button>
+        </form>
+      </div>
+
+      <div class="w-1/2 bg-gray-50 hidden lg:flex flex-col justify-center items-center">
+        <i class="fa-solid fa-shield-halved text-8xl text-nexus-purple mb-6"></i>
+        <h3 class="font-black text-2xl">Nexus Pro</h3>
+      </div>
+    </div>
+  </main>
+
+  <div id="page-internal" class="page-content h-full">
+    <header class="bg-white border-b border-gray-200 px-8 py-4 flex justify-between items-center sticky top-0 z-50">
+      <div class="flex items-center space-x-10">
+        <div class="flex items-center space-x-3">
+          <div class="bg-nexus-purple w-10 h-10 rounded-lg flex items-center justify-center shadow-lg">
+            <span class="text-white font-black text-xl">N</span>
+          </div>
+          <span class="font-bold text-2xl tracking-tighter">Nexus</span>
+        </div>
+
+        <nav class="flex space-x-8 text-sm font-bold uppercase tracking-widest">
+          <button data-tab="inicio" id="btn-inicio" class="nav-link active pb-1">Início</button>
+          <button data-tab="configurar" id="btn-configurar" class="nav-link pb-1">Novo Envio</button>
+          <button data-tab="assinatura" id="btn-assinatura" class="nav-link pb-1">Minha Assinatura</button>
+        </nav>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <div id="user-avatar" class="w-10 h-10 bg-nexus-dark text-white rounded-full flex items-center justify-center font-bold">H</div>
+        <button id="logout-btn" class="text-gray-400 hover:text-red-500">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-8 h-[calc(100vh-80px)] overflow-y-auto">
+      <div id="tab-inicio" class="tab-content active">
+        <div class="mb-8">
+          <h1 class="text-3xl font-black text-nexus-dark">Seus Acordos Nexus</h1>
+          <p class="text-sm text-gray-500 font-medium">Histórico de documentos processados.</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-gray-50 border-b border-gray-100 text-[#343434] uppercase text-[10px] font-black">
+              <tr>
+                <th class="px-6 py-5">Documento</th>
+                <th class="px-6 py-5">Status Nexus</th>
+                <th class="px-6 py-5">Data</th>
+                <th class="px-6 py-5 text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-50">
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4 font-bold text-nexus-dark">Contrato_Aprendizagem_Nexus.pdf</td>
+                <td class="px-6 py-4">
+                  <span class="bg-green-100 text-green-700 px-3 py-1 rounded-md text-[10px] font-black">VALIDADO</span>
+                </td>
+                <td class="px-6 py-4 text-gray-500 font-medium">24 Mar, 2026</td>
+                <td class="px-6 py-4 text-right">
+                  <button class="text-nexus-purple hover:text-nexus-dark font-black transition-colors">ABRIR</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-configurar" class="tab-content space-y-8">
+        <div>
+          <h1 class="text-3xl font-black text-nexus-dark uppercase italic">Novo Envio</h1>
+          <p class="text-sm text-gray-500 font-medium">Carregue o documento e defina os destinatários para assinatura.</p>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+          <label for="doc-upload" class="flex flex-col items-center justify-center bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl p-10 cursor-pointer hover:border-nexus-purple hover:bg-gray-100 transition-colors group">
+            <i class="fa-solid fa-file-arrow-up text-4xl text-gray-300 mb-4 group-hover:text-nexus-purple"></i>
+            <p class="text-sm text-gray-400 mb-2 font-bold uppercase group-hover:text-nexus-dark">Arraste a imagem ou clique aqui</p>
+            <input type="file" id="doc-upload" class="hidden" accept="image/*">
+          </label>
+
+          <div id="preview-actions-area" class="hidden mt-6 border-t pt-6">
+            <div class="flex flex-wrap gap-4 mb-4 justify-center">
+              <button id="download-btn" class="bg-white border border-gray-200 px-4 py-2 rounded-lg text-xs font-bold hover:bg-gray-50">
+                <i class="fa-solid fa-download mr-2"></i>BAIXAR ORIGINAL
+              </button>
+
+              <button id="print-btn" class="bg-white border border-gray-200 px-4 py-2 rounded-lg text-xs font-bold hover:bg-gray-50">
+                <i class="fa-solid fa-print mr-2"></i>IMPRIMIR
+              </button>
+
+              <button id="sign-btn" class="bg-nexus-purple text-white px-4 py-2 rounded-lg text-xs font-bold hover:opacity-90">
+                <i class="fa-solid fa-pen-nib mr-2"></i>ASSINAR AGORA
+              </button>
+            </div>
+
+            <div id="signed-actions" class="hidden signed-actions">
+              <button id="download-signed-btn" class="bg-green-600 text-white px-5 py-3 rounded-lg text-xs font-bold hover:bg-green-700">
+                <i class="fa-solid fa-file-circle-check mr-2"></i>BAIXAR DOCUMENTO ASSINADO
+              </button>
+            </div>
+
+            <div class="bg-gray-100 rounded-xl p-4 flex justify-center border overflow-auto">
+              <div id="preview-wrapper">
+                <img id="main-doc-preview" src="" alt="Pré-visualização do documento">
+                <img id="signature-overlay" src="" class="hidden" alt="Assinatura aplicada">
+              </div>
+            </div>
+
+            <p class="text-center text-xs text-gray-400 mt-3">Depois de aplicar, arraste a assinatura para posicionar.</p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-gray-50 bg-gray-50/50">
+            <h3 class="font-bold text-nexus-dark text-sm uppercase">Destinatários Nexus</h3>
+          </div>
+
+          <div class="p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <label class="block text-[10px] font-black text-nexus-purple uppercase mb-2">Nome Completo</label>
+                <input type="text" value="heitorrr028" class="w-full border-b-2 border-gray-100 py-2 text-sm focus:border-nexus-purple outline-none font-bold bg-transparent">
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-black text-nexus-purple uppercase mb-2">E-mail de Verificação</label>
+                <input type="email" placeholder="nexus@exemplo.com" class="w-full border-b-2 border-gray-100 py-2 text-sm focus:border-nexus-purple outline-none font-bold bg-transparent">
+              </div>
+            </div>
+
+            <div class="mt-10 flex justify-center">
+              <button id="process-btn" class="bg-nexus-purple text-white px-16 py-4 rounded-xl text-sm font-black shadow-xl hover:scale-105 transition-all uppercase tracking-widest">
+                Processar com Nexus
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-assinatura" class="tab-content space-y-8">
+        <div class="bg-white p-10 rounded-2xl shadow-xl border border-gray-100">
+          <div class="mb-8 flex justify-between items-center">
+            <div>
+              <h2 class="text-3xl font-black text-nexus-dark uppercase italic">Cadastro de Assinatura</h2>
+              <p class="text-sm text-gray-400 font-bold">Desenhe seu padrão manuscrito oficial.</p>
+            </div>
+
+            <button id="clear-signature-btn" class="text-xs font-black text-red-500 uppercase hover:underline">
+              Limpar Quadro
+            </button>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden border-2 border-nexus-dark">
+            <canvas id="canvas-assinatura" width="800" height="280" class="w-full h-64 bg-white"></canvas>
+          </div>
+
+          <div class="mt-10 flex justify-center">
+            <button id="save-drawn-signature-btn" class="bg-nexus-dark text-white px-16 py-4 rounded-xl font-black shadow-xl hover:bg-black transition-all uppercase tracking-widest">
+              CADASTRAR MANUSCRITO
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white p-10 rounded-2xl shadow-xl border border-gray-100">
+          <h2 class="text-2xl font-black text-nexus-dark uppercase mb-4">Upload de Imagem</h2>
+
+          <input type="file" id="signature-image-upload" accept="image/*" class="mb-6 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-nexus-purple file:text-white hover:file:bg-opacity-80">
+
+          <div id="img-preview-container" class="hidden mb-6 p-4 border rounded-xl flex justify-center bg-gray-50">
+            <img id="signature-preview" class="max-h-24" alt="Pré-visualização da assinatura">
+          </div>
+
+          <button id="save-image-signature-btn" class="w-full bg-nexus-purple text-white py-4 rounded-xl font-black uppercase shadow-lg">
+            Salvar Imagem da Assinatura
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

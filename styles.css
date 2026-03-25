@@ -1,0 +1,66 @@
+.page-content { display: none; }
+.page-content.active { display: block; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.bg-nexus-purple { background-color: #331cb7; }
+.text-nexus-purple { color: #331cb7; }
+.bg-nexus-dark { background-color: #343434; }
+.text-nexus-dark { color: #343434; }
+.border-nexus-purple { border-color: #331cb7; }
+
+.nav-link.active {
+  border-bottom: 3px solid #331cb7;
+  color: #331cb7;
+}
+
+#canvas-assinatura {
+  cursor: crosshair;
+  touch-action: none;
+  background-color: #ffffff;
+  border: 2px solid #e5e7eb;
+  display: block;
+}
+
+#preview-wrapper {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+#main-doc-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 24rem;
+  height: auto;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+#signature-overlay {
+  position: absolute;
+  width: 150px;
+  left: 20px;
+  top: 20px;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+  z-index: 10;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+.signed-actions {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+#page-login.hidden-screen,
+#page-internal.hidden-screen {
+  display: none !important;
+}
